@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Glow Beauty Studio — thoughtful beauty, hair and nail services in a calm, elegant space.">
+  <title>Glow Beauty Studio | Beauty, Hair & Nails</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #29231f;
+      --muted: #756b63;
+      --cream: #f8f4ef;
+      --sand: #e9ded2;
+      --rose: #b47b70;
+      --deep: #49372f;
+      --white: #fffdfa;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .announcement { padding: 9px 18px; text-align: center; background: var(--deep); color: #fffaf5; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,253,250,.95); backdrop-filter: blur(12px); border-bottom: 1px solid #eee6df; }
+    .nav { max-width: 1180px; margin: auto; padding: 17px 5%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 600 1.45rem var(--serif); letter-spacing: .02em; white-space: nowrap; }
+    .brand span { color: var(--rose); }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: .88rem; }
+    .nav-links a:hover { color: var(--rose); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 1.6rem; cursor: pointer; }
+    .button { display: inline-block; padding: 13px 22px; background: var(--deep); color: white; border: 1px solid var(--deep); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; transition: .2s; cursor: pointer; }
+    .button:hover { background: var(--rose); border-color: var(--rose); }
+    .button.outline { background: transparent; color: var(--deep); }
+    .button.outline:hover { color: white; }
+    .hero { min-height: 640px; display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
+    .hero-copy { padding: 95px max(8%, calc((100vw - 1180px)/2)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .eyebrow { color: var(--rose); font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
+    h1 { margin: 18px 0; font-size: clamp(3.1rem, 5.5vw, 5.5rem); }
+    h1 em { color: var(--rose); font-weight: 400; }
+    .hero-copy p { max-width: 470px; color: var(--muted); margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-image { min-height: 560px; background: url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=85") center 38%/cover no-repeat; }
+    .intro { max-width: 850px; margin: auto; padding: 92px 24px 82px; text-align: center; }
+    .intro h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin: 14px 0; }
+    .intro p { max-width: 660px; margin: auto; color: var(--muted); }
+    .section { padding: 78px 5%; }
+    .section.soft { background: var(--cream); }
+    .section-head { max-width: 1180px; margin: 0 auto 34px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+    .section-head h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); margin: 8px 0 0; }
+    .section-head p { max-width: 430px; margin: 0; color: var(--muted); }
+    .cards { max-width: 1180px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service-card { background: white; border: 1px solid #eee6df; }
+    .service-card img { height: 235px; }
+    .service-content { padding: 23px; }
+    .service-content h3 { font-size: 1.55rem; margin: 0 0 8px; }
+    .service-content p { color: var(--muted); font-size: .91rem; margin: 0 0 16px; }
+    .price { color: var(--rose); font-weight: 700; font-size: .9rem; }
+    .about-grid { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-image { height: 500px; background: url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&q=85") center/cover; }
+    .about-copy h2 { font-size: clamp(2.4rem, 4vw, 3.6rem); margin: 12px 0 18px; }
+    .about-copy p { color: var(--muted); }
+    .promise { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .promise div { border-top: 1px solid var(--sand); padding-top: 12px; font-size: .9rem; }
+    .promise strong { display: block; font: 1.25rem var(--serif); margin-bottom: 3px; }
+    .gallery { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 14px; }
+    .gallery img { height: 100%; }
+    .gallery img:first-child { grid-row: span 2; }
+    .quote { background: var(--deep); color: #fffaf5; text-align: center; padding: 85px 24px; }
+    .quote blockquote { max-width: 780px; margin: 0 auto 18px; font: clamp(1.8rem, 3.5vw, 3rem)/1.3 var(--serif); }
+    .quote p { color: #e1d3c8; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    .booking { max-width: 1180px; margin: auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .booking h2 { font-size: clamp(2.3rem, 4vw, 3.5rem); margin: 10px 0; }
+    .booking p { color: var(--muted); }
+    .booking-panel { background: var(--cream); padding: 34px; }
+    .booking-panel label { display: block; font-size: .83rem; margin: 0 0 6px; }
+    .booking-panel input, .booking-panel select, .booking-panel textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #d9ccc0; background: white; font: inherit; color: var(--ink); border-radius: 0; }
+    .booking-panel textarea { min-height: 90px; resize: vertical; }
+    .booking-panel .button { width: 100%; }
+    .contact-line { margin: 18px 0; color: var(--muted); font-size: .92rem; }
+    footer { padding: 35px 5%; background: #211b18; color: #f8eee6; }
+    .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+    footer p { margin: 4px 0; color: #c9b9ad; font-size: .82rem; }
+    .footer-brand { font: 1.5rem var(--serif); }
+    .small-note { font-size: .75rem; opacity: .8; }
+    @media (max-width: 800px) {
+      .nav { padding: 14px 5%; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 18px 5% 24px; background: var(--white); border-bottom: 1px solid #eee6df; flex-direction: column; align-items: flex-start; gap: 17px; }
+      .nav-links.open { display: flex; }
+      .nav-links .button { width: 100%; text-align: center; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 75px 7%; }
+      .hero-image { min-height: 390px; grid-row: 1; }
+      .section { padding: 62px 6%; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .cards { grid-template-columns: 1fr; max-width: 520px; }
+      .service-card img { height: 260px; }
+      .about-grid, .booking { grid-template-columns: 1fr; gap: 32px; }
+      .about-image { height: 360px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 190px; }
+      .gallery img:first-child { grid-row: auto; }
+      .gallery img:last-child { display: none; }
+      .booking-panel { padding: 24px; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 1.2rem; }
+      .hero-image { min-height: 300px; }
+      .gallery { grid-template-rows: 150px 150px; gap: 9px; }
+      .promise { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little time for yourself goes a long way · Appointments by request</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">Glow <span>Beauty</span> Studio</a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" id="menuToggle">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">Our studio</a><a href="#gallery">Gallery</a><a href="#contact" class="button">Book an appointment</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">Beauty, with intention</span>
+        <h1>Your moment.<br><em>Your glow.</em></h1>
+        <p>Thoughtful beauty services in a calm, welcoming space. From fresh styles to little finishing touches, we're here to help you feel beautifully yourself.</p>
+        <div class="hero-actions"><a class="button" href="#contact">Book a visit</a><a class="button outline" href="#services">Explore services</a></div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Elegant beauty studio inspiration"></div>
+    </section>
+
+    <section class="intro">
+      <span class="eyebrow">Welcome to Glow</span>
+      <h2>Beauty that feels like <em>you.</em></h2>
+      <p>Consider this your pause in a busy day. Our fictional studio brings together considered treatments, a gentle atmosphere and personal attention at every visit.</p>
+    </section>
+
+    <section class="section soft" id="services">
+      <div class="section-head">
+        <div><span class="eyebrow">The menu</span><h2>Our services</h2></div>
+        <p>Choose a little refresh or make time for a full self-care moment. Sample services and prices below can be edited to match a real salon.</p>
+      </div>
+      <div class="cards">
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85" alt="Hair styling in a salon" loading="lazy">
+          <div class="service-content"><h3>Hair & styling</h3><p>Wash, styling and polished looks for everyday moments or special occasions.</p><span class="price">From $35 · Sample price</span></div>
+        </article>
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85" alt="Elegant manicure" loading="lazy">
+          <div class="service-content"><h3>Nails & care</h3><p>Neat manicures, relaxing care and a finish that feels just right.</p><span class="price">From $25 · Sample price</span></div>
+        </article>
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=85" alt="Beauty and skincare products" loading="lazy">
+          <div class="service-content"><h3>Beauty refresh</h3><p>A feel-good refresh with a personal consultation and simple finishing touches.</p><span class="price">From $30 · Sample price</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about-grid">
+        <div class="about-image" role="img" aria-label="Warm, elegant salon interior"></div>
+        <div class="about-copy">
+          <span class="eyebrow">The Glow experience</span>
+          <h2>A softer kind of <em>luxury.</em></h2>
+          <p>At Glow Beauty Studio, we believe great beauty care starts with listening. Every appointment is designed around your preferences, your comfort and the look you want to achieve.</p>
+          <p>Our sample studio values thoughtful service, a clean and welcoming environment, and results that feel natural to you.</p>
+          <div class="promise"><div><strong>Personal care</strong>Time and attention for every guest.</div><div><strong>Calm space</strong>A welcoming moment to unwind.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="gallery">
+      <div class="section-head"><div><span class="eyebrow">A glimpse inside</span><h2>The gallery</h2></div><p>A few visual details that capture the Glow mood. Replace these sample photos with approved images of the real business.</p></div>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=85" alt="Bright salon interior" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=85" alt="Beauty products and brushes" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=85" alt="Salon styling space" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Nail care detail" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=85" alt="Hair styling detail" loading="lazy">
+      </div>
+    </section>
+
+    <section class="quote">
+      <blockquote>“The best kind of glow is the one that lets you feel like yourself.”</blockquote>
+      <p>The Glow Beauty Studio philosophy</p>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="booking">
+        <div>
+          <span class="eyebrow">Let's make time for you</span>
+          <h2>Your next favourite appointment starts here.</h2>
+          <p>Send an appointment request and our team will get back to you. This demonstration form opens your email app; connect it to the real salon's booking system before launch.</p>
+          <div class="contact-line"><strong>Hours</strong><br>Tuesday–Saturday · 9:00 AM–6:00 PM<br>Sunday–Monday · By arrangement</div>
+          <div class="contact-line"><strong>Location</strong><br>12 Rose Lane, Your City (sample address)</div>
+          <div class="contact-line"><strong>Email</strong><br><a href="mailto:hello@example.com">hello@example.com</a> (sample email)</div>
+        </div>
+        <form class="booking-panel" id="bookingForm">
+          <label for="customerName">Your name</label><input id="customerName" name="name" placeholder="Enter your name" required>
+          <label for="customerEmail">Email address</label><input id="customerEmail" name="email" type="email" placeholder="you@example.com" required>
+          <label for="service">Service you're interested in</label>
+          <select id="service" name="service"><option>Hair & styling</option><option>Nails & care</option><option>Beauty refresh</option><option>Not sure yet</option></select>
+          <label for="preferredDate">Preferred date</label><input id="preferredDate" name="date" type="date">
+          <label for="message">Anything you'd like us to know?</label><textarea id="message" name="message" placeholder="Tell us what you have in mind..."></textarea>
+          <button class="button" type="submit">Prepare appointment request</button>
+          <p class="small-note">Demo only: your email app will open with a pre-filled message. No information is stored by this page.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="footer-brand">Glow Beauty Studio</div><p>Beauty, care and a little time for yourself.</p></div>
+      <p>© <span id="year"></span> Glow Beauty Studio · Demonstration website</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('bookingForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const subject = encodeURIComponent('Appointment request — Glow Beauty Studio');
+      const body = encodeURIComponent(
+        `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nService: ${form.get('service')}\nPreferred date: ${form.get('date') || 'Flexible'}\nMessage: ${form.get('message') || 'None'}`
+      );
+      window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
